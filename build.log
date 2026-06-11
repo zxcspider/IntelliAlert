@@ -1,0 +1,16 @@
+ Image intellialert-backend Building 
+ Image intellialert-frontend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 982B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 359B 0.0s done
+#2 WARN: FromAsCasing: 'as' and 'FROM' keywords' casing do not match (line 1)
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/nginx:alpine
+#3 ...
+
+#4 [internal] load metadata for docker.io/library/node:18-alpine
+

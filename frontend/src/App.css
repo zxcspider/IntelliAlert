@@ -1,0 +1,247 @@
+/* ========== 全局基础 ========== */
+body {
+  margin: 0;
+  background: #080e1a;
+  color: #e0e6f0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* 动态网格背景 */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0, 200, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 200, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 60px 60px, -60px -60px; }
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* ========== 卡片 ========== */
+.ant-card {
+  background: rgba(10, 20, 40, 0.85) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 200, 255, 0.15) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 10px rgba(0, 200, 255, 0.05) !important;
+  color: #e0e6f0 !important;
+}
+
+.ant-card-head {
+  border-bottom: 1px solid rgba(0, 200, 255, 0.1) !important;
+  background: transparent !important;
+}
+
+.ant-card-head-title {
+  color: #e0e6f0 !important;
+}
+
+/* ========== 表格 ========== */
+.ant-table {
+  background: transparent !important;
+}
+
+.ant-table-thead > tr > th {
+  background: rgba(0, 20, 40, 0.8) !important;
+  color: #00d4ff !important;
+  border-bottom: 1px solid rgba(0, 200, 255, 0.2) !important;
+}
+
+.ant-table-tbody > tr > td {
+  border-bottom: 1px solid rgba(0, 200, 255, 0.05) !important;
+  color: #c0c8d4 !important;
+}
+
+.ant-table-tbody > tr:hover > td {
+  background: rgba(0, 200, 255, 0.05) !important;
+}
+
+/* ========== 描述列表（事件详情等） ========== */
+.ant-descriptions-item-label {
+  background: rgba(0, 20, 40, 0.6) !important;
+  color: #00d4ff !important;
+}
+
+.ant-descriptions-item-content {
+  background: rgba(10, 20, 40, 0.4) !important;
+  color: #e0e6f0 !important;  /* 修正：内容文字改为浅色 */
+}
+
+/* ========== 统计数字（仪表盘） ========== */
+.ant-statistic-title {
+  color: #8c9bb5 !important;
+}
+
+.ant-statistic-content {
+  color: #e0e6f0 !important;
+}
+
+/* ========== 标签 Tag ========== */
+.ant-tag {
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,0.2);
+  text-shadow: 0 0 4px rgba(0,0,0,0.5); /* 保证在亮色 Tag 上的文字可见 */
+}
+/* 如果某些 Tag 有背景色（如 red, orange），保留其背景，文字白色即可 */
+
+/* ========== 输入框和选择器 ========== */
+.ant-input, .ant-input-affix-wrapper, .ant-picker,
+.ant-select-selector, .ant-input-number {
+  background: rgba(0, 20, 40, 0.8) !important;
+  border: 1px solid rgba(0, 200, 255, 0.3) !important;
+  color: #e0e6f0 !important;
+}
+
+.ant-input::placeholder, .ant-picker-input input::placeholder,
+.ant-select-selection-placeholder {
+  color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.ant-select-arrow {
+  color: rgba(255,255,255,0.5);
+}
+
+/* ========== 按钮 ========== */
+.ant-btn-primary {
+  background: linear-gradient(90deg, #00d4ff, #7000ff) !important;
+  border: none !important;
+  box-shadow: 0 0 15px rgba(0, 200, 255, 0.3) !important;
+  transition: all 0.3s ease !important;
+  color: #fff !important;
+}
+
+.ant-btn-primary:hover {
+  box-shadow: 0 0 25px rgba(0, 200, 255, 0.6) !important;
+  transform: translateY(-1px);
+}
+
+.ant-btn-default, .ant-btn-dashed {
+  background: rgba(0,20,40,0.6) !important;
+  border-color: rgba(0,200,255,0.3) !important;
+  color: #e0e6f0 !important;
+}
+
+.ant-btn-danger {
+  background: rgba(255,77,79,0.2) !important;
+  border-color: rgba(255,77,79,0.4) !important;
+  color: #ff6b6b !important;
+}
+
+/* ========== 导航菜单（深色主题） ========== */
+.ant-menu-dark {
+  background: transparent !important;
+}
+.ant-menu-dark .ant-menu-item-selected {
+  background: rgba(0,200,255,0.2) !important;
+}
+
+/* ========== 分页 ========== */
+.ant-pagination-item a {
+  color: #c0c8d4 !important;
+}
+.ant-pagination-item-active a {
+  color: #00d4ff !important;
+}
+
+/* ========== 抽屉和模态框 ========== */
+.ant-drawer-content, .ant-modal-content {
+  background: rgba(10, 20, 40, 0.95) !important;
+  backdrop-filter: blur(10px);
+  color: #e0e6f0 !important;
+}
+
+.ant-drawer-header, .ant-modal-header {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(0, 200, 255, 0.1) !important;
+}
+
+.ant-drawer-title, .ant-modal-title {
+  color: #e0e6f0 !important;
+}
+
+/* ========== 弹出提示和消息 ========== */
+.ant-message-notice-content, .ant-notification-notice {
+  background: rgba(10,20,40,0.95) !important;
+  color: #e0e6f0 !important;
+  border: 1px solid rgba(0,200,255,0.2) !important;
+}
+
+/* ========== 日期选择器面板 ========== */
+.ant-picker-panel-container {
+  background: rgba(10,20,40,0.95) !important;
+  color: #e0e6f0 !important;
+}
+
+/* ========== 全局标题颜色 ========== */
+h1, h2, h3, h4, h5, h6 {
+  color: #e0e6f0 !important;
+}
+
+/* ========== 链接 ========== */
+a {
+  color: #00d4ff !important;
+}
+/* ========== 告警事件流 & 卡片文字修复 ========== */
+/* 卡片内的段落和文本 */
+.ant-card .ant-typography {
+  color: #e0e6f0 !important;
+}
+
+/* 表格单元格内的所有文字 */
+.ant-table-tbody .ant-typography {
+  color: #e0e6f0 !important;
+}
+
+/* 事件卡片描述文字（Paragraph） */
+.ant-card .ant-typography.ant-typography-secondary {
+  color: #a0aab5 !important; /* 次要文字稍暗，但仍可见 */
+}
+
+/* 标签（Tag）内的文字保持白色 */
+.ant-tag {
+  color: #fff !important;
+}
+
+/* 事件卡片标题（Text strong） */
+.ant-card .ant-typography strong {
+  color: #fff !important;
+}
+
+/* 时钟图标旁边的次要文字 */
+.ant-card .ant-typography-secondary {
+  color: #a0aab5 !important;
+}
+
+/* 确保表格行在悬浮和普通状态下的文字都是浅色 */
+.ant-table-tbody > tr > td,
+.ant-table-tbody > tr > td .ant-typography {
+  color: #e0e6f0 !important;
+}
+
+/* 表格标题（如果有使用 Table 组件的地方） */
+.ant-table-title {
+  color: #e0e6f0 !important;
+}
+
+/* 处理事件详情页的描述项内容 */
+.ant-descriptions-item-content .ant-typography {
+  color: #e0e6f0 !important;
+}
+
